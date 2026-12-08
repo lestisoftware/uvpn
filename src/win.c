@@ -38,6 +38,23 @@ int win_service_open(const char *name, HANDLE ev[2])
 	return 0;
 }
 
+HANDLE win_handle_arg(const char *s)
+{
+	unsigned long long v = 0;
+
+	if (!*s || strlen(s) > 20)
+		return NULL;
+	for (; *s; s++) {
+		if (*s < '0' || *s > '9')
+			return NULL;
+		v = v * 10 + (unsigned)(*s - '0');
+	}
+	/* handle values are multiples of 4; 0 and -1 are never handles */
+	if (!v || v % 4 || v > (uintptr_t)-2)
+		return NULL;
+	return (HANDLE)(uintptr_t)v;
+}
+
 ssize_t win_pipe_read(int fd, void *buf, size_t len)
 {
 	HANDLE h = (HANDLE)_get_osfhandle(fd);

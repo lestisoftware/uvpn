@@ -45,6 +45,11 @@ void win_stdin_lines(void (*deliver)(const char *line));
  */
 int win_service_open(const char *name, HANDLE ev[2]);
 
+/* An inherited handle given on the command line as its value in decimal
+ * (--helper, --config-handle, --dco-handle); NULL if @s is not one
+ */
+HANDLE win_handle_arg(const char *s);
+
 #endif /* _WIN32 */
 
 #endif /* UVPN_WIN_H */

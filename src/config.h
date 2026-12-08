@@ -147,6 +147,14 @@ struct args {
 	 * certificate (keyUsage + EKU serverAuth), as in stock
 	 */
 	bool remote_cert_tls_server;
+#ifdef _WIN32
+	/* Run by a privileged helper (docs/PRIVSEP.md): uvpn's end of the
+	 * channel, and the ovpn-dco-win device the helper opened; both
+	 * inherited HANDLEs, NULL when not given
+	 */
+	void *helper;
+	void *dco_handle;
+#endif
 };
 
 /*
