@@ -1586,8 +1586,13 @@ static int apply_push_reply(struct session *sess, char *opts)
 		 * the server wanted to inject, including options uvpn does not
 		 * implement (tagged so it is clear they had no effect).
 		 */
-		plogmsg(sess->peer_name, "pull: server pushed '%s'%s\n", o,
-			handled ? "" : " (unsupported — ignored)");
+		/* ...except the auth-token, a credential for the session */
+		if (!strncmp(o, "auth-token ", 11))
+			plogmsg(sess->peer_name,
+				"pull: server pushed 'auth-token [redacted]'\n");
+		else
+			plogmsg(sess->peer_name, "pull: server pushed '%s'%s\n",
+				o, handled ? "" : " (unsupported — ignored)");
 	}
 
 	if (!got_peer_id || !got_ekm || (!ip[0] && !ip6[0])) {
